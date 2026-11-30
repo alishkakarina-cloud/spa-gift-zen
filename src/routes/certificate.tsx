@@ -10,7 +10,7 @@ import { BRANCHES, spaMenuPdfFor, type Branch } from "@/data/branches";
 import type { CatalogGroup } from "@/data/serviceGroups";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations } from "@/i18n/translations";
-import { MIN_AMOUNT, designs, fixedAmounts, formatPrice } from "@/data/catalog";
+import { MIN_AMOUNT, designs, fixedAmounts, formatPrice, visibleDesigns } from "@/data/catalog";
 import { FAQ_NUMBERS } from "@/data/faq";
 import {
   parseServiceIds,
@@ -172,7 +172,7 @@ function CertificateFlow() {
   // с первых шагов оформления: к выбору дизайна и к сборке итогового файла они
   // уже загружены, даже если связь на телефоне слабая.
   useEffect(() => {
-    for (const d of designs) new Image().src = d.photo;
+    for (const d of visibleDesigns) new Image().src = d.photo;
   }, []);
   const {
     services: presetServices,
@@ -467,7 +467,7 @@ function CertificateFlow() {
     setAmountPicked(draft.amountPicked);
     setLastChoice(draft.lastChoice);
     setBranch(draft.branch);
-    setDesignId(draft.designId);
+    setDesignId(visibleDesigns.some((d) => d.id === draft.designId) ? draft.designId : visibleDesigns[0]!.id);
     setBuyerFirstName(draft.buyerFirstName);
     setBuyerLastName(draft.buyerLastName);
     setBuyerPhone(draft.buyerPhone);
@@ -1426,7 +1426,7 @@ function CertificateFlow() {
                   начинал работать только от планшета) и растягивались на всю
                   высоту экрана. */}
               <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
-                {designs.map((d) => (
+                {visibleDesigns.map((d) => (
                   // Рамка идёт впритык к фото — раньше между border и картинкой
                   // был зазор p-1.5, из-за него казалось, что фото обрезано
                   // не по рамке. overflow-hidden + один и тот же радиус на

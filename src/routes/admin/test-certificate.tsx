@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { AdminGuard } from "@/components/admin/AdminShell";
-import { designs, services } from "@/data/catalog";
+import { services, visibleDesigns } from "@/data/catalog";
 
 export const Route = createFileRoute("/admin/test-certificate")({
   head: () => ({ meta: [{ title: "Тестовый сертификат — админка RAI THAI SPA" }] }),
@@ -30,7 +30,7 @@ function TestCertificatePage() {
   const [recipientName, setRecipientName] = useState("");
   const [recipientPhone, setRecipientPhone] = useState("");
   const [branch, setBranch] = useState<"" | "petropavlovsk" | "kokshetau">("");
-  const [designId, setDesignId] = useState(designs[0]!.id);
+  const [designId, setDesignId] = useState(visibleDesigns[0]!.id);
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -187,7 +187,7 @@ function TestCertificatePage() {
         <div>
           <span className={labelClass}>Дизайн</span>
           <div className="flex flex-wrap gap-2">
-            {designs.map((d) => (
+            {visibleDesigns.map((d) => (
               <button
                 key={d.id}
                 type="button"

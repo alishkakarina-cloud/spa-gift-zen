@@ -574,6 +574,7 @@ const ru = {
     standard: { title: "Стандартный" },
     "for-her": { title: "Для неё" },
     "for-him": { title: "Для него" },
+    "new-year": { title: "Новогодний" },
   },
   whatsapp: {
     label: "Написать в WhatsApp",
@@ -1135,6 +1136,7 @@ const kz = {
     standard: { title: "Стандартты" },
     "for-her": { title: "Ол үшін" },
     "for-him": { title: "Ол үшін (ер)" },
+    "new-year": { title: "Жаңа жылдық" },
   },
   whatsapp: {
     label: "WhatsApp-қа жазу",
@@ -1688,6 +1690,7 @@ const en = {
     standard: { title: "Standard" },
     "for-her": { title: "For her" },
     "for-him": { title: "For him" },
+    "new-year": { title: "New Year" },
   },
   whatsapp: {
     label: "Message us on WhatsApp",

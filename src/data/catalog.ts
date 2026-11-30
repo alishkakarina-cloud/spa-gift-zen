@@ -589,10 +589,17 @@ export const groupServiceFamilies = (list: ReadonlyArray<Service>): ServiceFamil
 import standardDesignPhoto from "@/assets/cert-designs/standard.webp";
 import forHerDesignPhoto from "@/assets/cert-designs/for-her.webp";
 import forHimDesignPhoto from "@/assets/cert-designs/for-him.webp";
+import newYearDesignPhoto from "@/assets/cert-designs/new-year.webp";
 
 export type CertificateDesign = {
   id: string;
   title: string;
+  /**
+   * Дизайн снят с выбора для новых заказов, но остаётся в списке — уже
+   * выданные сертификаты с этим design_id (см. «Мои сертификаты», админка)
+   * должны выглядеть как раньше. Список для выбора — visibleDesigns.
+   */
+  hidden?: boolean;
   /** Фото-фон сертификата от заказчика — логотип и арка уже впечатаны в кадр. */
   photo: string;
   /**
@@ -655,12 +662,30 @@ export const designs: CertificateDesign[] = [
   {
     id: "for-him",
     title: "Для него",
+    hidden: true,
     photo: forHimDesignPhoto,
     // Рамка for-him: левая линия x≈10.1%, правая x≈89.0%.
     archBox: { top: 41, bottom: 94, centerX: 50, width: 71 },
     textTone: "light",
   },
+  {
+    id: "new-year",
+    title: "Новогодний",
+    photo: newYearDesignPhoto,
+    // Новогодний (2026-11-30, заменил «Для него» в выборе). Измерено на
+    // исходнике 804×1280: линии арки x=125 и x=678 (15.5% / 84.3%, центр
+    // 50%), верх арки y=109, нижняя линия y=1209 (94.5%), разделитель со
+    // снежинкой под логотипом заканчивается около y=530 (41.4%). Надпись
+    // «ПОДАРОЧНЫЙ СЕРТИФИКАТ» с исходника стёрта — она печатается поверх, как
+    // у остальных дизайнов. Ёлочные лапы заходят в арку снизу по углам —
+    // поэтому текст уже и ниже обычного не опускаем.
+    archBox: { top: 44, bottom: 85, centerX: 50, width: 60 },
+    textTone: "light",
+  },
 ];
+
+/** Дизайны, доступные для выбора при новом заказе. */
+export const visibleDesigns = designs.filter((d) => !d.hidden);
 
 export const formatPrice = (value: number) =>
   new Intl.NumberFormat("ru-KZ").format(value) + " ₸";
