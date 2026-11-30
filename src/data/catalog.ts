@@ -586,9 +586,9 @@ export const groupServiceFamilies = (list: ReadonlyArray<Service>): ServiceFamil
   });
 };
 
-import standardDesignPhoto from "@/assets/cert-designs/standard.png";
-import forHerDesignPhoto from "@/assets/cert-designs/for-her.png";
-import forHimDesignPhoto from "@/assets/cert-designs/for-him.png";
+import standardDesignPhoto from "@/assets/cert-designs/standard.webp";
+import forHerDesignPhoto from "@/assets/cert-designs/for-her.webp";
+import forHimDesignPhoto from "@/assets/cert-designs/for-him.webp";
 
 export type CertificateDesign = {
   id: string;
