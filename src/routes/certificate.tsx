@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { toPng } from "html-to-image";
+import { renderCertificateImage } from "@/lib/certificate-image";
 import { CertificateCard } from "@/components/CertificateCard";
 import { Motif } from "@/components/Motif";
 import { Divider } from "@/components/Divider";
@@ -168,6 +168,12 @@ function clearCertificateDraft() {
 
 function CertificateFlow() {
   const { t, lang } = useLanguage();
+  // Прогреваем кэш браузера картинками всех трёх дизайнов (по 400 КБ) заранее —
+  // с первых шагов оформления: к выбору дизайна и к сборке итогового файла они
+  // уже загружены, даже если связь на телефоне слабая.
+  useEffect(() => {
+    for (const d of designs) new Image().src = d.photo;
+  }, []);
   const {
     services: presetServices,
     kind: presetKind,
@@ -633,11 +639,9 @@ function CertificateFlow() {
   const renderCertificatePng = () => {
     if (renderedPngRef.current) return renderedPngRef.current;
     if (!certificateCardRef.current) return Promise.resolve(null);
-    const p = toPng(certificateCardRef.current, {
-      pixelRatio: 2,
-      cacheBust: true,
-      backgroundColor: "#f4efe6",
-    }).catch((err) => {
+    // renderCertificateImage (src/lib/certificate-image.ts): ждёт загрузку
+    // дизайна, не качает его заново мимо кэша, при сбое пробует ещё раз.
+    const p = renderCertificateImage(certificateCardRef.current).catch((err) => {
       renderedPngRef.current = null;
       throw err;
     });

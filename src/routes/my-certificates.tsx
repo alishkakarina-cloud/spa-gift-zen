@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { toPng } from "html-to-image";
+import { renderCertificateImage } from "@/lib/certificate-image";
 import { Loader2, Search } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -68,11 +68,7 @@ function CertificateResult({ cert }: { cert: LookupResult }) {
   const renderPng = () => {
     if (renderedPngRef.current) return renderedPngRef.current;
     if (!ref.current) return Promise.reject(new Error("card not mounted"));
-    const p = toPng(ref.current, {
-      pixelRatio: 2,
-      cacheBust: true,
-      backgroundColor: "#f4efe6",
-    }).catch((err) => {
+    const p = renderCertificateImage(ref.current).catch((err) => {
       // Сбой — не запоминаем провалившийся промис навсегда, следующая
       // попытка (авто или по клику) должна суметь попробовать заново.
       renderedPngRef.current = null;

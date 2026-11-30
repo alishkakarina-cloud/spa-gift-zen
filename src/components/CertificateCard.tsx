@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { CERT_DESIGN_ASPECT, type CertificateDesign } from "@/data/catalog";
 import { useLanguage } from "@/i18n/LanguageContext";
 
@@ -67,6 +68,10 @@ export function CertificateCard({
   className = "",
 }: Props) {
   const { t } = useLanguage();
+  // Картинка дизайна — единственное, что видно на шаге выбора дизайна, а на
+  // слабом мобильном интернете она (400 КБ) могла не подгрузиться: ленивая
+  // загрузка (loading="lazy") отложена убрана, при обрыве — до 2 повторов.
+  const [retry, setRetry] = useState(0);
   const lines = items && items.length > 0 ? items : null;
   const { archBox } = design;
   const archInk = design.textTone === "light" ? ARCH_INK_LIGHT : ARCH_INK_DARK;
@@ -100,10 +105,11 @@ export function CertificateCard({
           обрезки на любом из трёх дизайнов, даже с чуть разными
           пропорциями файлов (см. CERT_DESIGN_ASPECT в catalog.ts). */}
       <img
-        src={design.photo}
+        src={retry > 0 ? `${design.photo}?retry=${retry}` : design.photo}
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        decoding="async"
+        onError={() => setRetry((n) => (n < 2 ? n + 1 : n))}
         width={461}
         height={801}
         className="absolute inset-0 h-full w-full object-contain object-center"
