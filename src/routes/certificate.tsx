@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { renderCertificateImage } from "@/lib/certificate-image";
+import { renderCertificateImage, warmUpCertificateFonts } from "@/lib/certificate-image";
 import { CertificateCard } from "@/components/CertificateCard";
 import { Motif } from "@/components/Motif";
 import { Divider } from "@/components/Divider";
@@ -173,6 +173,7 @@ function CertificateFlow() {
   // уже загружены, даже если связь на телефоне слабая.
   useEffect(() => {
     for (const d of visibleDesigns) new Image().src = d.photo;
+    warmUpCertificateFonts();
   }, []);
   const {
     services: presetServices,

@@ -153,7 +153,7 @@ export function CertificateCard({
         ) : null}
         {showValue && (
           <p
-            className={`font-display mt-1 shrink-0 leading-[1.1] italic ${compact ? "text-base" : "text-xl sm:text-2xl"}`}
+            className={`font-display mt-1 shrink-0 leading-[1.1] whitespace-nowrap italic ${compact ? "text-base" : "text-xl sm:text-2xl"}`}
           >
             {valueLabel}
           </p>

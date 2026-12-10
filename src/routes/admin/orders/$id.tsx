@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { toPng } from "html-to-image";
+import { renderCertificateImage } from "@/lib/certificate-image";
 import { AdminGuard } from "@/components/admin/AdminShell";
 import { CertificateCard } from "@/components/CertificateCard";
 import { designs, formatPrice } from "@/data/catalog";
@@ -136,11 +136,7 @@ function OrderDetailPage() {
     if (!certRef.current || !cert) return;
     setDownloading(true);
     try {
-      const dataUrl = await toPng(certRef.current, {
-        pixelRatio: 2,
-        cacheBust: true,
-        backgroundColor: "#f4efe6",
-      });
+      const dataUrl = await renderCertificateImage(certRef.current);
       const a = document.createElement("a");
       a.href = dataUrl;
       a.download = `raithai-sertifikat-${cert.certificate_number}.png`;

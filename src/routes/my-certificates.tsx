@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { renderCertificateImage } from "@/lib/certificate-image";
+import { renderCertificateImage, warmUpCertificateFonts } from "@/lib/certificate-image";
 import { Loader2, Search } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -44,6 +44,7 @@ function CertificateResult({ cert }: { cert: LookupResult }) {
   const ref = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<"saved" | "manual" | null>(null);
+  const [failed, setFailed] = useState(false);
   const design = designs.find((d) => d.id === cert.designId) ?? designs[0]!;
   const fileName = `raithai-sertifikat-${cert.certificateNumber}.png`;
 
@@ -78,6 +79,7 @@ function CertificateResult({ cert }: { cert: LookupResult }) {
     return p;
   };
   useEffect(() => {
+    warmUpCertificateFonts();
     void renderPng();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -85,6 +87,7 @@ function CertificateResult({ cert }: { cert: LookupResult }) {
   const save = async () => {
     setBusy(true);
     setToast(null);
+    setFailed(false);
     try {
       const dataUrl = await renderPng();
       const blob = await (await fetch(dataUrl)).blob();
@@ -108,6 +111,7 @@ function CertificateResult({ cert }: { cert: LookupResult }) {
       setToast("manual");
     } catch (err) {
       console.error("Failed to render certificate:", err);
+      setFailed(true);
     } finally {
       setBusy(false);
     }
@@ -143,6 +147,9 @@ function CertificateResult({ cert }: { cert: LookupResult }) {
       )}
       {toast === "manual" && (
         <p className="text-cream/60 text-xs">Файл скачан — сохраните его в галерею вручную</p>
+      )}
+      {failed && (
+        <p className="text-destructive text-xs">Не удалось подготовить файл, попробуйте ещё раз</p>
       )}
     </div>
   );

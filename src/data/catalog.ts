@@ -679,7 +679,7 @@ export const designs: CertificateDesign[] = [
     // «ПОДАРОЧНЫЙ СЕРТИФИКАТ» с исходника стёрта — она печатается поверх, как
     // у остальных дизайнов. Ёлочные лапы заходят в арку снизу по углам —
     // поэтому текст уже и ниже обычного не опускаем.
-    archBox: { top: 44, bottom: 85, centerX: 50, width: 60 },
+    archBox: { top: 43, bottom: 90, centerX: 50, width: 64 },
     textTone: "light",
   },
 ];
